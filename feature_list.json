@@ -1,0 +1,221 @@
+{
+  "project": "luciano-oliver-portfolio",
+  "description": "Portfolio web de Luciano Oliver — diseñador multimedia y editor. Next.js 15 + TypeScript + App Router, contenido local (MDX/JSON), videos embebidos vía YouTube/Vimeo. Sitio estático desplegable en Vercel.",
+  "rules": {
+    "one_feature_at_a_time": true,
+    "require_tests_to_close": true,
+    "require_approved_spec_to_implement": true,
+    "valid_status": ["pending", "spec_ready", "in_progress", "done", "blocked"],
+    "sdd_required_when": "feature has \"sdd\": true"
+  },
+  "features": [
+    {
+      "id": 1,
+      "name": "scaffold_nextjs",
+      "title": "Scaffold del proyecto Next.js + TypeScript",
+      "description": "Bootstrap del proyecto: Next.js 15 con App Router, TypeScript estricto, ESLint, Prettier, Tailwind CSS, estructura base de directorios.",
+      "acceptance": [
+        "Existe package.json con scripts: dev, build, start, lint, typecheck, test",
+        "tsconfig.json con strict: true y paths configurados (`@/*` → `./src/*`)",
+        "next.config.ts presente y mínimo (sin opciones experimentales)",
+        "Tailwind CSS configurado (tailwind.config.ts + postcss.config.mjs)",
+        "ESLint config extiende `next/core-web-vitals` y `next/typescript`",
+        ".gitignore cubre node_modules, .next, dist, .env*",
+        "`src/app/layout.tsx` y `src/app/page.tsx` mínimos renderizan sin error",
+        "`npm run build` y `npm run typecheck` terminan con exit code 0"
+      ],
+      "sdd": true,
+      "status": "done"
+    },
+    {
+      "id": 2,
+      "name": "design_system",
+      "title": "Sistema de diseño (tokens + tipografía)",
+      "description": "Tokens de diseño centralizados: paleta de colores, escala tipográfica, espaciado, radios, sombras, tokens de movimiento. Carga de fuentes vía next/font.",
+      "acceptance": [
+        "Existe `src/styles/tokens.css` con CSS custom properties para colores, espaciado, radios",
+        "Tailwind extiende los tokens (no se duplican valores hardcoded)",
+        "Tipografía principal cargada con next/font (display + body)",
+        "Modo oscuro por defecto (paleta dark-first apropiada para portfolio de video)",
+        "Existe `src/styles/globals.css` con reset moderno y aplicación de tokens",
+        "Componente `<Container>` y `<Stack>` mínimos para layout consistente",
+        "Tests: snapshot/render test de `<Container>` con distintos tamaños"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "content_schema",
+      "title": "Esquema y loader de contenido local",
+      "description": "Capa de contenido en `content/projects/*.mdx` con frontmatter tipado. Loader en `src/lib/content.ts` que valida con Zod y expone funciones `getAllProjects`, `getProjectBySlug`.",
+      "acceptance": [
+        "Directorio `content/projects/` con al menos 2 fixtures de ejemplo (.mdx)",
+        "Frontmatter incluye: slug, title, year, role, client, category, videoProvider (youtube|vimeo), videoId, thumbnail, tags[], featured, summary",
+        "Schema Zod en `src/lib/content-schema.ts` valida frontmatter al cargar",
+        "`src/lib/content.ts` expone `getAllProjects()` (ordenado por year desc) y `getProjectBySlug(slug)`",
+        "Si un .mdx tiene frontmatter inválido, el build falla con mensaje claro",
+        "Tests: loader devuelve fixtures, getProjectBySlug devuelve null para slug inexistente, frontmatter inválido lanza error con campo señalado"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "site_navigation",
+      "title": "Navegación y footer del sitio",
+      "description": "Header con logo/nombre + links (Work, About, Contact). Footer con redes sociales, año actual y crédito. Layout responsive.",
+      "acceptance": [
+        "Componente `<SiteHeader>` con logo + nav (Work, About, Contact)",
+        "Header colapsa a menú hamburguesa en mobile (< 768px)",
+        "Active link se resalta según ruta actual",
+        "Componente `<SiteFooter>` con: links a Instagram/Vimeo/LinkedIn, email, año dinámico, crédito",
+        "Header y Footer integrados en `src/app/layout.tsx` (envuelven children)",
+        "Tests: render con ruta '/work' resalta el link 'Work', footer muestra año actual"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "error_pages",
+      "title": "Páginas 404 y error",
+      "description": "Páginas de error globales con diseño consistente: `not-found.tsx` para 404 y `error.tsx` para errores de runtime del client.",
+      "acceptance": [
+        "Existe `src/app/not-found.tsx` con: título grande ('404' o equivalente), mensaje, CTA de vuelta a `/`",
+        "Existe `src/app/error.tsx` (Client Component) con: mensaje genérico, botón 'Try again' que llama a `reset()`, link a `/`",
+        "Ambas usan tokens del design system (no estilo inline ad-hoc)",
+        "Ambas renderizan dentro del `<SiteHeader>` + `<SiteFooter>` del layout global",
+        "Tests: render de `not-found.tsx` muestra el CTA con `href='/'`; render de `error.tsx` invoca `reset` al hacer click en 'Try again'"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "home_page",
+      "title": "Home — hero + showreel + selected work",
+      "description": "Página `/` completa: hero (nombre + rol), showreel embebido y sección 'Selected Work' con los proyectos marcados `featured: true`. CTA final hacia `/work`.",
+      "acceptance": [
+        "Página `/` muestra (en orden): hero con 'Luciano Oliver' + rol 'Multimedia Designer & Editor' + showreel embebido, sección 'Selected Work' con los proyectos `featured: true`, CTA 'View all work →' que enlaza a `/work`",
+        "Componente `<VideoEmbed>` reusable acepta `provider` + `videoId` + opciones (autoplay, loop, muted, controls)",
+        "Reel usa URL privacy-enhanced (youtube-nocookie.com / player.vimeo.com con dnt=1)",
+        "Si el usuario tiene `prefers-reduced-motion`, el reel NO hace autoplay (muestra poster + click-to-play)",
+        "Sección 'Selected Work' usa el mismo `<ProjectCard>` que `/work` y muestra entre 1 y 6 cards (los `featured`)",
+        "Si no hay proyectos `featured: true`, la sección no se renderiza (no aparece encabezado vacío)",
+        "Tests: `<VideoEmbed provider='vimeo' videoId='123'>` renderiza iframe con src esperado; con `prefers-reduced-motion` no incluye autoplay; home con 2 fixtures featured muestra 2 cards"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "name": "projects_grid",
+      "title": "Grid completa de proyectos en /work",
+      "description": "Página `/work` con grid de TODOS los proyectos. Card por proyecto con thumbnail, título, año, categoría. Hover/focus states.",
+      "acceptance": [
+        "Página `/work` lista todos los proyectos de `getAllProjects()` (no solo los `featured`)",
+        "Grid responsive: 1 columna mobile, 2 tablet, 3 desktop",
+        "Cada `<ProjectCard>` muestra: thumbnail (next/image), título, año, categoría",
+        "Card es link a `/work/[slug]`",
+        "Hover: leve scale + overlay con título (desktop). Focus visible con ring",
+        "Si no hay proyectos, muestra estado vacío explícito",
+        "Tests: render con 3 fixtures muestra 3 cards con sus títulos; click navega a /work/[slug]"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "name": "project_detail_page",
+      "title": "Página de detalle de proyecto",
+      "description": "Ruta dinámica `/work/[slug]`: player embebido, metadata (rol, cliente, año), descripción MDX, créditos, navegación a proyecto siguiente/anterior.",
+      "acceptance": [
+        "`generateStaticParams` genera una página estática por proyecto",
+        "Muestra: `<VideoEmbed>` (no autoplay), título, rol, cliente, año, tags, descripción MDX renderizada",
+        "Si slug no existe → `notFound()` de Next (renderiza 404)",
+        "Navegación al pie: enlace 'Next →' al siguiente proyecto por orden (cíclico)",
+        "Metadata Next.js (`generateMetadata`) usa título y summary del proyecto",
+        "Tests: getStaticParams devuelve un param por fixture; render con slug válido muestra título y embed; slug inexistente dispara notFound"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "name": "category_filter",
+      "title": "Filtro por categoría en /work",
+      "description": "Permite filtrar la grid por categoría (commercial, music-video, narrative, motion-graphics, etc.). Estado en URL como `?category=...` para compartir.",
+      "acceptance": [
+        "Sobre la grid aparecen chips de categoría (incluido 'All')",
+        "Click en chip actualiza `?category=<slug>` en la URL y filtra la grid",
+        "Cargar la página con `?category=music-video` aplica el filtro al render inicial",
+        "'All' (sin param) muestra todos los proyectos",
+        "Si la categoría no tiene proyectos, muestra estado vacío",
+        "Tests: filtro 'music-video' con 2 fixtures de esa categoría muestra solo esas 2; URL inválida fallback a 'All'"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "name": "about_page",
+      "title": "Página About",
+      "description": "Bio, foto, herramientas/skills, lista de clientes, premios o prensa (si aplica).",
+      "acceptance": [
+        "Página `/about` con: foto (next/image, optimizada), bio MDX",
+        "Sección 'Tools' con grid de herramientas (After Effects, Premiere, DaVinci, Cinema 4D, etc.)",
+        "Sección 'Clients' con lista o grid de logos/nombres",
+        "Contenido vive en `content/about.mdx` con frontmatter mínimo",
+        "Tests: render lee `content/about.mdx` y muestra título de la bio"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 11,
+      "name": "contact_section",
+      "title": "Sección/Página de contacto",
+      "description": "Email (mailto + copy-to-clipboard), enlaces a redes sociales. Sin backend (mantener despliegue estático).",
+      "acceptance": [
+        "Página `/contact` con: email destacado, botón 'Copy email', enlaces a Instagram, Vimeo, LinkedIn",
+        "Click en 'Copy email' usa `navigator.clipboard.writeText` y muestra feedback ('Copied!') durante 2s",
+        "Email y handles centralizados en `src/lib/site-config.ts`",
+        "Tests: render muestra el email del config; click en 'Copy' invoca clipboard.writeText con el email correcto"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 12,
+      "name": "seo_metadata",
+      "title": "SEO, Open Graph y sitemap",
+      "description": "Metadata global, Open Graph + Twitter Card por página, sitemap.xml dinámico, robots.txt, structured data (Person, VideoObject).",
+      "acceptance": [
+        "`src/app/layout.tsx` define `metadata` global con title template y description",
+        "Home, /work, /about, /contact, /work/[slug] exportan `generateMetadata` con OG y Twitter Card",
+        "`src/app/sitemap.ts` genera sitemap.xml dinámico incluyendo todos los slugs",
+        "`src/app/robots.ts` con reglas básicas",
+        "OG image por defecto en `public/og-default.png` (placeholder admitido)",
+        "Tests: sitemap.ts devuelve una entrada por proyecto + páginas estáticas; metadata de /work/[slug] usa el title del proyecto"
+      ],
+      "sdd": true,
+      "status": "pending"
+    },
+    {
+      "id": 13,
+      "name": "deploy_and_lighthouse",
+      "title": "Configuración de despliegue y auditoría Lighthouse",
+      "description": "Configuración para Vercel, documentación del flujo de deploy, auditoría Lighthouse final con presupuestos mínimos.",
+      "acceptance": [
+        "README documenta: `npm run build` local, deploy en Vercel (link al repo), variables de entorno (ninguna esperada inicialmente)",
+        "`vercel.json` mínimo si se necesita override de defaults (o ausente si los defaults bastan)",
+        "Lighthouse en producción ≥ 95 en Performance, Accessibility, Best Practices, SEO (página home y página /work/[slug])",
+        "Sin errores en la consola del browser en producción",
+        "Documentación de los scores en `progress/impl_deploy_and_lighthouse.md`"
+      ],
+      "sdd": true,
+      "status": "pending"
+    }
+  ]
+}
