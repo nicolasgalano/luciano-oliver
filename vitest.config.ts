@@ -11,6 +11,9 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      "next/font/google": path.resolve(__dirname, "./tests/stubs/next-font-google.ts"),
+    },
   },
 });

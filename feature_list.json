@@ -42,7 +42,7 @@
         "Tests: snapshot/render test de `<Container>` con distintos tamaños"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 3,
@@ -58,7 +58,7 @@
         "Tests: loader devuelve fixtures, getProjectBySlug devuelve null para slug inexistente, frontmatter inválido lanza error con campo señalado"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 4,
@@ -74,7 +74,7 @@
         "Tests: render con ruta '/work' resalta el link 'Work', footer muestra año actual"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 5,
@@ -89,7 +89,24 @@
         "Tests: render de `not-found.tsx` muestra el CTA con `href='/'`; render de `error.tsx` invoca `reset` al hacer click en 'Try again'"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
+    },
+    {
+      "id": 14,
+      "name": "nav_microcopy_es",
+      "title": "Traducción del microcopy de navegación y footer a español",
+      "description": "Retrofit: traducir todo el texto visible al usuario en `SiteHeader`, `SiteNav`, `SiteFooter` y `site-config.ts` (labels de navegación, role del autor, aria-labels, microcopy del footer) al español. Política definida tras feature #5.",
+      "acceptance": [
+        "Labels de navegación traducidos en `src/lib/site-config.ts`: Work → Trabajo, About → Sobre mí, Contact → Contacto",
+        "`role` del autor traducido: 'Multimedia Designer & Editor' → 'Diseñador Multimedia y Editor' (decisión documentada en design.md)",
+        "aria-labels en `SiteHeader.tsx` y `SiteNav.tsx` traducidos: 'Home' → 'Inicio', 'Open navigation menu' → 'Abrir menú de navegación', 'Close navigation menu' → 'Cerrar menú de navegación', 'Primary' → 'Principal', etc.",
+        "Microcopy del `SiteFooter.tsx` traducido: 'Get in touch' → equivalente en español ('Escribime' / 'Contacto' — definir en design.md)",
+        "Rutas (`/work`, `/about`, `/contact`) NO se traducen (son URLs estables)",
+        "Tests actualizados para asertar los nuevos strings en español",
+        "`./init.sh` PASS (typecheck, lint, build, tests verdes)"
+      ],
+      "sdd": true,
+      "status": "done"
     },
     {
       "id": 6,
@@ -106,7 +123,7 @@
         "Tests: `<VideoEmbed provider='vimeo' videoId='123'>` renderiza iframe con src esperado; con `prefers-reduced-motion` no incluye autoplay; home con 2 fixtures featured muestra 2 cards"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 7,
@@ -123,7 +140,7 @@
         "Tests: render con 3 fixtures muestra 3 cards con sus títulos; click navega a /work/[slug]"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 8,
@@ -139,7 +156,7 @@
         "Tests: getStaticParams devuelve un param por fixture; render con slug válido muestra título y embed; slug inexistente dispara notFound"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 9,
@@ -155,7 +172,7 @@
         "Tests: filtro 'music-video' con 2 fixtures de esa categoría muestra solo esas 2; URL inválida fallback a 'All'"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 10,
@@ -170,7 +187,7 @@
         "Tests: render lee `content/about.mdx` y muestra título de la bio"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 11,
@@ -184,7 +201,7 @@
         "Tests: render muestra el email del config; click en 'Copy' invoca clipboard.writeText con el email correcto"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 12,
@@ -200,7 +217,7 @@
         "Tests: sitemap.ts devuelve una entrada por proyecto + páginas estáticas; metadata de /work/[slug] usa el title del proyecto"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": 13,
@@ -213,6 +230,58 @@
         "Lighthouse en producción ≥ 95 en Performance, Accessibility, Best Practices, SEO (página home y página /work/[slug])",
         "Sin errores en la consola del browser en producción",
         "Documentación de los scores en `progress/impl_deploy_and_lighthouse.md`"
+      ],
+      "sdd": true,
+      "status": "done"
+    },
+    {
+      "id": 15,
+      "name": "rebrand_oliver_visuals",
+      "title": "Rebrand del sitio a 'Oliver Visuals' (marca) + Luciano Oliver (persona)",
+      "description": "Cambiar el nombre del sitio de 'Luciano Oliver' a 'Oliver Visuals' como marca/estudio, manteniendo a 'Luciano Oliver' como la persona detrás. Toca SITE_CONFIG, metadata global (title template, OG, Twitter, JSON-LD), microcopy de header/footer, y sección /about. JSON-LD pasa de Person en home a Organization 'Oliver Visuals' con founder/employee Person 'Luciano Oliver'. La página /about mantiene a Luciano como persona con su bio.",
+      "acceptance": [
+        "SITE_CONFIG.name cambia de 'Luciano Oliver' a 'Oliver Visuals' en src/lib/site-config.ts (campo `name`); el campo `role` se mantiene o se ajusta según design.md",
+        "Metadata global en src/app/layout.tsx: title.default = 'Oliver Visuals — Diseñador Multimedia y Editor' (o equivalente), title.template = '%s — Oliver Visuals', openGraph.siteName = 'Oliver Visuals', openGraph.title actualizado",
+        "JSON-LD en home pasa de Person a Organization con `name: 'Oliver Visuals'` y referencia a Luciano Oliver como founder/employee (Person nested)",
+        "Página /about mantiene el contenido de la persona 'Luciano Oliver' (heading, bio, foto). El frontmatter de about.mdx puede mantener `name: 'Luciano Oliver'` o ajustarse según design.md",
+        "Microcopy del <SiteHeader> y <SiteFooter> reflejan el nuevo nombre 'Oliver Visuals' como marca del sitio. Detalles tipográficos en design.md",
+        "SITE_URL en src/lib/seo.ts cambia a 'https://olivervisuals.com.ar' (aprobado por el humano post-redacción del spec). SITE_CONFIG.email se preserva como deuda explícita (cambio de email es feature aparte)",
+        "Tests existentes que asertan 'Luciano Oliver' como nombre del sitio se actualizan a 'Oliver Visuals' donde corresponde. Tests que asertan a Luciano como persona (/about) se preservan. Tests con literal 'lucianoliver.com' se actualizan a 'olivervisuals.com.ar'",
+        "`./init.sh` PASS (typecheck, lint, build, todos los tests verdes)"
+      ],
+      "sdd": true,
+      "status": "done"
+    },
+    {
+      "id": 16,
+      "name": "logo_svg",
+      "title": "Logo SVG 'OV' como favicon y en el header",
+      "description": "Crear un nuevo logo SVG monograma 'OV' para Oliver Visuals. Reemplaza el favicon actual (src/app/icon.svg con 'LO') y se agrega al <SiteHeader> como mark a la izquierda del wordmark 'Oliver Visuals'. Diseño minimalista coherente con la identidad tipográfica del sitio (Geist + Inter), legible a 16×16. NO reemplaza la OG image en esta feature (eso queda para una feature opcional futura si se quiere branding completo).",
+      "acceptance": [
+        "src/app/icon.svg contiene el nuevo monograma 'OV' en cuadrado (viewBox cuadrado), legible a 16×16, sin texto adicional fuera del monograma. Tamaño del archivo < 2KB.",
+        "El header (src/components/site-header/SiteHeader.tsx o equivalente) muestra el logo SVG a la izquierda + wordmark 'Oliver Visuals' a la derecha. El conjunto sigue siendo un Link a `/`. El logo es <Image> de next/image o <img> según convención del componente actual (no introducir uno nuevo si no estaba)",
+        "El favicon (servido por Next 15 desde src/app/icon.svg) cambia a la nueva versión. Verificable abriendo `/icon.svg` y verificando bytes vs. la versión 'LO' anterior",
+        "Aria-label del Link del header se actualiza si menciona 'Luciano Oliver' explícitamente; debería decir 'Inicio de Oliver Visuals' o equivalente",
+        "Sin dependencias nuevas; el SVG se construye a mano (paths + tipografía del sitio reproducida en SVG path o como <text> con font del design system)",
+        "Tests: render del header muestra el logo (data-testid o role='img' con aria-label apropiado); test del favicon verifica que el archivo existe, es SVG válido, y tiene viewBox cuadrado",
+        "`./init.sh` PASS"
+      ],
+      "sdd": true,
+      "status": "spec_ready"
+    },
+    {
+      "id": 17,
+      "name": "tools_icons_svg",
+      "title": "Iconos SVG monograma para herramientas en /about",
+      "description": "Crear iconos SVG monograma (Ae, Pr, Re, C4D, Mo, Au) para las 6 herramientas en content/about.mdx. Cada uno es un cuadrado con la abreviatura tipográfica de la herramienta, usando tipografía propia del sitio y colores del design system (neutros, NO los oficiales de Adobe/Blackmagic/Maxon/Lost Marble). El componente <ToolsGrid> ya tiene soporte para tool.icon vía <img>; esta feature solo crea los archivos y completa el frontmatter del MDX (Moho y Audition actualmente no tienen icon: declarado).",
+      "acceptance": [
+        "6 archivos SVG en public/about/icons/: after-effects.svg, premiere.svg, davinci.svg, cinema4d.svg, moho.svg, audition.svg. Cada uno: cuadrado, monograma (Ae/Pr/Re/C4D/Mo/Au) en tipografía neutra del sitio, fondo y texto del design system, < 1KB cada uno",
+        "content/about.mdx frontmatter completado: Moho y Audition tienen `icon: '/about/icons/moho.svg'` y `icon: '/about/icons/audition.svg'`. Los 4 existentes siguen apuntando a sus rutas actuales",
+        "Los SVG NO reproducen los logos oficiales (sin colores de marca oficial: NO el púrpura de Adobe Ae, NO el azul brillante de Pr, etc.). Diseño coherente con la identidad editorial del sitio: cuadrado con esquinas redondeadas, abreviatura tipográfica, colores neutros",
+        "<ToolsGrid> renderiza los iconos junto al label de la herramienta (ya tiene soporte; verificable visualmente)",
+        "Tests: un test verifica que los 6 archivos SVG existen, son SVG válidos (parsean), tienen viewBox cuadrado. El test de <ToolsGrid> existente sigue verde (ya verifica `tool.icon && <img>`)",
+        "Sin dependencias nuevas",
+        "`./init.sh` PASS"
       ],
       "sdd": true,
       "status": "pending"

@@ -172,7 +172,13 @@ completas).
 
 ## Deploy
 
-El proyecto está pensado para Vercel. Tras `npm run build` exitoso:
+El proyecto está pensado para Vercel.
+
+**Verificación local previa al deploy:** correr `npm run build` (y opcionalmente
+`npm start`) en la rama que se va a desplegar. Solo se publica una build que
+termina con exit 0.
+
+Pasos en Vercel:
 
 1. Conectar el repo a Vercel.
 2. Framework preset: Next.js (autodetectado).
@@ -180,7 +186,42 @@ El proyecto está pensado para Vercel. Tras `npm run build` exitoso:
 4. Output directory: `.next` (default).
 5. Sin variables de entorno necesarias.
 
+### Variables de entorno requeridas
+
+| Variable | Propósito | Estado |
+|----------|-----------|--------|
+| _(ninguna actualmente)_ | — | Sin variables de entorno necesarias |
+
+Cuando se introduzcan variables (por ejemplo, claves de analytics o un endpoint
+de formulario), agregarlas en esta tabla y en el dashboard de Vercel.
+
 Para custom domain, configurar en Vercel y apuntar DNS.
+
+### Auditoría Lighthouse
+
+La auditoría Lighthouse de cierre se ejecuta localmente contra el build de
+producción (`npm run build && npm start`). El script de orquestación vive en
+`scripts/lighthouse-audit.mjs` y no requiere instalar dependencias adicionales
+(usa `npx --yes lighthouse@latest`).
+
+```bash
+npm run build
+node scripts/lighthouse-audit.mjs
+```
+
+Prerequisitos:
+
+- Google Chrome instalado localmente (Lighthouse arranca un Chrome headless).
+- Puerto 3000 libre.
+
+El script escribe el resumen en `progress/lighthouse-results.json` (versionado,
+≈ 1 KB) y guarda los reportes Lighthouse crudos en
+`progress/lighthouse-raw-*.json` (ignorados por `.gitignore`).
+
+**Nota sobre scores locales vs Vercel real.** El threshold mínimo de
+Performance en local es ≥ 90 (en Vercel real se alcanza ≥ 95 fácilmente gracias
+al CDN y la compresión Brotli). El resto de scores (Accessibility, Best
+Practices, SEO) exigen ≥ 95 en ambos entornos.
 
 ## Feature list actual
 

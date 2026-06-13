@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-06-12T00:40:03.413Z",
+  "lighthouseVersion": "13.4.0",
+  "environment": "local-npm-start",
+  "pages": {
+    "home": {
+      "url": "http://localhost:3000/",
+      "scores": {
+        "performance": 98,
+        "accessibility": 96,
+        "bestPractices": 96,
+        "seo": 100
+      },
+      "errorsInConsole": 0
+    },
+    "projectDetail": {
+      "url": "http://localhost:3000/work/bismarck-sabaton-lyrics-video",
+      "scores": {
+        "performance": 98,
+        "accessibility": 96,
+        "bestPractices": 96,
+        "seo": 100
+      },
+      "errorsInConsole": 0
+    }
+  }
+}

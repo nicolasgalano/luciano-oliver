@@ -40,3 +40,6 @@ coverage/
 
 # Claude local-only settings (no commitear permisos por máquina)
 .claude/settings.local.json
+
+# Lighthouse raw reports (only the summary is versioned — see R19)
+progress/lighthouse-raw-*.json
