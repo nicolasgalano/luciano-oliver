@@ -267,7 +267,7 @@
         "`./init.sh` PASS"
       ],
       "sdd": true,
-      "status": "spec_ready"
+      "status": "done"
     },
     {
       "id": 17,
@@ -284,7 +284,7 @@
         "`./init.sh` PASS"
       ],
       "sdd": true,
-      "status": "pending"
+      "status": "done"
     }
   ]
 }

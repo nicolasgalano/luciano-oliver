@@ -32,7 +32,7 @@ export const SITE_CONFIG: SiteConfig = {
   name: "Oliver Visuals",
   founderName: "Luciano Oliver",
   role: "Diseñador Multimedia y Editor",
-  email: "hello@lucianoliver.com",
+  email: "lucianooliver.fx@gmail.com",
   social: {
     instagram: {
       handle: "@lucianoliver",

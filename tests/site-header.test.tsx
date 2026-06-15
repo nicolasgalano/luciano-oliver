@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup, within } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   usePathname: vi.fn(),
@@ -141,6 +141,29 @@ describe("<SiteHeader>", () => {
     expect(
       screen.queryByRole("dialog", { name: /navegación principal móvil/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it("renders an aria-hidden svg logo inside the brand link to /", () => {
+    mockedUsePathname.mockReturnValue("/");
+    render(<SiteHeader />);
+
+    const banner = screen.getByRole("banner");
+    const svg = banner.querySelector('a[href="/"] svg');
+    expect(svg).not.toBeNull();
+    expect(svg?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("keeps the Oliver Visuals wordmark visible next to the logo", () => {
+    mockedUsePathname.mockReturnValue("/");
+    render(<SiteHeader />);
+
+    const banner = screen.getByRole("banner");
+    const brandLink = banner.querySelector('a[href="/"]') as HTMLElement;
+    expect(brandLink).not.toBeNull();
+    const wordmark = within(brandLink).getByText(SITE_CONFIG.name, {
+      selector: "span",
+    });
+    expect(wordmark).toBeInTheDocument();
   });
 
   it("reads identity strings from SITE_CONFIG (no hardcoded social URLs)", () => {

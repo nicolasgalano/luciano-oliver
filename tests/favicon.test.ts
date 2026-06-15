@@ -19,4 +19,24 @@ describe("favicon — src/app/icon.svg (R7, R8, R23)", () => {
     const stats = statSync(FAVICON_PATH);
     expect(stats.size).toBeLessThanOrEqual(4096);
   });
+
+  it("uses viewBox 0 0 64 64 (square)", () => {
+    const contents = readFileSync(FAVICON_PATH, "utf8");
+    expect(contents).toContain('viewBox="0 0 64 64"');
+  });
+
+  it("contains <title>Oliver Visuals</title>", () => {
+    const contents = readFileSync(FAVICON_PATH, "utf8");
+    expect(contents).toContain("<title>Oliver Visuals</title>");
+  });
+
+  it("contains the OV monogram literal", () => {
+    const contents = readFileSync(FAVICON_PATH, "utf8");
+    expect(contents).toContain("OV");
+  });
+
+  it("weighs <= 2048 bytes on disk (hard budget)", () => {
+    const stats = statSync(FAVICON_PATH);
+    expect(stats.size).toBeLessThanOrEqual(2048);
+  });
 });

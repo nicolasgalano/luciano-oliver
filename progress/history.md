@@ -457,6 +457,83 @@ El proyecto queda listo para deploy a Vercel.
 - **Informes:** `progress/impl_rebrand_oliver_visuals.md` (implementación con trazabilidad R<n>→archivo:línea, sección "Cambio de dominio" documentando todos los archivos actualizados) y `progress/review_rebrand_oliver_visuals.md` (review — APPROVED con verificación de la regla léxica marca/persona y del cambio de dominio).
 - **Estado al cerrar:** feature 15 `rebrand_oliver_visuals` → `done`. **15/14 features cerradas** (#1–#13 + retrofit #14 + rebrand #15). El sitio ahora se llama "Oliver Visuals", se sirve desde `olivervisuals.com.ar` (cuando se configure DNS en el deploy), con "Luciano Oliver" como persona/founder visible en `/about` y en el JSON-LD `Organization.founder`. Siguiente: **feature #16 `logo_svg`** — crear el logo SVG monograma "OV" como favicon y en el header.
 
+---
+
+## 2026-06-15 — logo_svg (id 16) — IMPLEMENTACIÓN + REVIEW CERRADAS
+
+- **Agentes:** leader (Claude Opus 4.7), spec_author, implementer, reviewer.
+- **Flujo SDD completo:** spec_author redactó `specs/logo_svg/{requirements,design,tasks}.md` (37 R en EARS, 7 decisiones, T0 preflight + T1..T9); humano aprobó; implementer ejecutó T0..T9; reviewer aprobó en primera ronda (APPROVED, 37/37 R cubiertos, 9/9 tasks `[x]`, 225/225 tests verdes).
+- **Entregables principales:**
+  - `src/app/icon.svg` reescrito (338 bytes, ≤ 2048 budget) — monograma "OV" en cuadrado 64×64, `<rect rx="12">` con fondo `#0B0B0F`, `<text>` con "OV" en `#FAFAFA`, `<title>Oliver Visuals</title>` como primer hijo. Reemplaza el "LO" heredado de #13.
+  - `src/components/site-header/OliverVisualsLogo.tsx` nuevo — Server Component, props `{ className?, size? }` (default `size=32`), paridad visual estricta con el favicon (mismo viewBox, hex literales, `rx`, monograma). `<title>` interno + `aria-hidden="true"`.
+  - `src/components/site-header/SiteHeader.tsx` modificado — `<Link>` a `/` ahora contiene `<OliverVisualsLogo>` + wordmark `"Oliver Visuals"` en flex horizontal con `gap-3`. Wordmark preservado (#15 R21). Aria-label preservado (#15 R22).
+  - 11 tests nuevos: `tests/favicon.test.ts` (+4 assertions: size ≤ 2048, viewBox, title, "OV"), `tests/site-header.test.tsx` (+2 assertions: logo descendiente del Link, wordmark preservado), `tests/oliver-visuals-logo.test.tsx` nuevo (+5 assertions: viewBox, title, "OV", default/custom size, aria-hidden).
+- **Decisiones clave:**
+  - **Hex literales en lugar de `var(--color-*)`** en ambos artefactos: el SVG servido como asset standalone no resuelve CSS custom properties. El JSX usa los mismos hex para paridad visual estricta. Tradeoff: si los tokens del design system cambian, ambos se actualizan sincronizados.
+  - **SVG inline (componente JSX) en lugar de `<Image>`/`<img>`**: zero round-trip para asset pequeño, cacheable como JSX, testeable sin mocks de `next/image`.
+  - **`<text>` con `font-family="system-ui, sans-serif"`** en lugar de path derivado de Geist: garantiza render estable sin depender de fuentes externas, evita reproducir glifos específicos de marcas.
+  - **R36 — disciplina de IP explícita**: el monograma "OV" es creación geométrica + tipografía sistémica + hex del design system. Cero referencias a marcas/glifos/colores de terceros.
+- **Tests añadidos:** 11 nuevos (delta +11 vs baseline 214 → 225). El spec estimaba +3 a +6; el delta extra se justificó por granularidad de assertions (cada R23–R30 mapeó a un `it()` separado).
+- **Checks finales (todos verdes, exit 0):** `./init.sh` PASS, typecheck PASS, lint PASS, **225/225 tests** (~40 archivos), `npm run build` PASS. `/icon.svg` `○` SSG sigue emitiéndose, rutas preservadas.
+- **Sin scope creep**: cero modificaciones a `content/`, `public/about/icons/`, `public/og-default.png`, `src/lib/*`, `next.config.ts`, `tailwind.config.ts`, `postcss.config.mjs`, `package.json`. Cero `"use client"` introducido. Cero dependencias nuevas.
+- **Informes:** `progress/impl_logo_svg.md` + `progress/review_logo_svg.md` (APPROVED).
+- **Estado al cerrar:** feature 16 `logo_svg` → `done`. **16/14 features cerradas** (#1–#13 + #14 retrofit + #15 rebrand + #16 logo). Siguiente y última del trío de rebrand: **feature #17 `tools_icons_svg`** — iconos monograma para las 6 herramientas en `/about` (Ae, Pr, Re, C4D, Mo, Au).
+
+---
+
+## 2026-06-15 — tools_icons_svg (id 17) — IMPLEMENTACIÓN + REVIEW CERRADAS (cierre del trío de rebrand)
+
+- **Agentes:** leader (Claude Opus 4.7), spec_author, implementer, reviewer.
+- **Flujo SDD completo:** spec_author redactó `specs/tools_icons_svg/{requirements,design,tasks}.md` (34 R en EARS, T1..T21 ejecutables, R30/R31/R32 disciplina IP triple); humano aprobó; implementer ejecutó T1..T21; reviewer aprobó en primera ronda (APPROVED, 34/34 R cubiertos, 21/21 tasks `[x]`, 261/261 tests verdes).
+- **Entregables principales:**
+  - **6 archivos SVG nuevos** en `public/about/icons/` (cada uno ≤ 1024 bytes; total acumulado 2006 bytes):
+    - `after-effects.svg` — 337 B — `<title>After Effects</title>` + monograma `Ae`.
+    - `premiere.svg` — 336 B — `<title>Premiere Pro</title>` + `Pr`.
+    - `davinci.svg` — 339 B — `<title>DaVinci Resolve</title>` + `Re`.
+    - `cinema4d.svg` — 334 B — `<title>Cinema 4D</title>` + `C4D`.
+    - `moho.svg` — 328 B — `<title>Moho</title>` + `Mo`.
+    - `audition.svg` — 332 B — `<title>Audition</title>` + `Au`.
+  - Cada SVG comparte la **misma lengua visual del favicon "OV" de #16**: `viewBox="0 0 64 64"`, `<rect rx="12" fill="#0B0B0F">`, `<text fill="#FAFAFA" font-family="system-ui, sans-serif" font-weight="700">`. Solo cambia el contenido del `<text>` (el monograma).
+  - **Frontmatter de `content/about.mdx` completado**: `icon: "/about/icons/moho.svg"` agregado a Moho; `icon: "/about/icons/audition.svg"` agregado a Audition. Los 4 existentes (After Effects, Premiere Pro, DaVinci Resolve, Cinema 4D) preservados intactos.
+  - **`tests/tool-icons.test.ts` nuevo** — Vitest puro con `node:fs`, sin `@testing-library/react`. Usa `describe.each(ICONS) × 6 it()` por archivo: existencia, SVG válido + viewBox, `<title>` correcto, monograma literal, hex permitidos (regex de exclusión contra otros colores), tamaño ≤ 1024.
+  - Fixture `tests/fixtures/content/about.mdx` actualizado en paralelo para mantener paridad con `content/about.mdx`. `tests/about-content.test.ts` y `tests/about-page.test.tsx` sin modificaciones.
+- **Disciplina de IP triple verificada por test automatizado (R30/R31/R32):**
+  - **Cromática** — `tests/tool-icons.test.ts:46-57` enforcea que cada archivo contenga `#0B0B0F` y `#FAFAFA` Y nada más. Regex de exclusión contra otros hex (`#(?!0b0b0f|fafafa)[0-9a-f]{3,6}`), `rgb(`, `rgba(`, `hsl(`, `hsla(`, `var(--`. CERO replicación de paleta oficial de Adobe/Blackmagic/Maxon/Lost Marble.
+  - **Tipográfica** — `font-family="system-ui, sans-serif"` literal en los 6 archivos (verificado por test). NO Adobe Clean, NO fuentes custom de marcas.
+  - **Formal** — grep `<path|circle|line|polygon|polyline|ellipse|g>` en los 6 archivos = 0 matches. Estructura exclusivamente `<svg>` + `<title>` + `<rect>` + `<text>`. Cero elementos gráficos que puedan reproducir contornos de logos oficiales.
+- **`<ToolsGrid>` NO modificado** (R24). Ya tenía soporte vía `<img src={tool.icon} alt="" aria-hidden="true" />` desde #10; los nuevos iconos se integran automáticamente.
+- **Tests añadidos:** 36 nuevos (delta vs baseline 225 → 261). El spec estimaba +7 a +10; el delta real es +36 por `describe.each(6) × 6 it()`. Más granularidad = mejor diagnóstico cuando un archivo individual falla. Justificado y documentado en `design.md` y en el impl report.
+- **Sin scope creep**: cero modificaciones a `src/components/`, `src/lib/`, `src/app/icon.svg`, `<OliverVisualsLogo>`, `<SiteHeader>`, `content/projects/`, binarios de `public/` distintos de los 6 SVG. Cero `"use client"` introducido. Cero dependencias nuevas.
+- **Checks finales (todos verdes, exit 0):** `./init.sh` PASS, typecheck PASS, lint PASS, **261/261 tests** (~41 archivos), `npm run build` PASS. Rutas preservadas; los 6 SVG nuevos quedan como assets estáticos servidos desde `public/`.
+- **Informes:** `progress/impl_tools_icons_svg.md` + `progress/review_tools_icons_svg.md` (APPROVED).
+- **Estado al cerrar:** feature 17 `tools_icons_svg` → `done`.
+
+---
+
+## 2026-06-15 — CIERRE DEL TRÍO DE REBRAND (#15 + #16 + #17) — PROYECTO 17/17
+
+Con el cierre de #17 termina el trío de rebrand iniciado el 2026-06-12. El sitio quedó completamente transformado:
+
+- **Identidad de marca**: "Oliver Visuals" (sitio/estudio) + "Luciano Oliver" (persona/founder). Separación formalizada vía `SITE_CONFIG.name` (marca) y `SITE_CONFIG.founderName` (persona). JSON-LD home pasó de `Person` a `Organization` con `founder: Person` nested.
+- **Dominio nuevo**: `https://olivervisuals.com.ar` configurado en `SITE_URL` (DNS/Vercel routing fuera de scope del code). `SITE_CONFIG.email` preservado del dominio viejo como deuda explícita.
+- **Logo nuevo**: monograma "OV" en `src/app/icon.svg` (338 B) + componente `<OliverVisualsLogo>` reusable + integrado al `<SiteHeader>` (logo + wordmark "Oliver Visuals" en el mismo `<Link>` a `/`).
+- **Iconos de herramientas**: 6 SVG monograma (Ae, Pr, Re, C4D, Mo, Au) en `public/about/icons/` (total 2006 B) consistentes con la lengua visual del favicon. `<ToolsGrid>` los muestra en `/about` junto a cada herramienta.
+
+**Estadísticas finales del proyecto:**
+- **17/17 features `done`**: #1 scaffold, #2 design system, #3 content schema, #4 site navigation, #5 error pages, #6 home, #7 projects grid, #8 project detail, #9 category filter, #10 about, #11 contact, #12 SEO metadata, #13 deploy + lighthouse, #14 nav microcopy ES (retrofit), #15 rebrand Oliver Visuals, #16 logo SVG, #17 tools icons SVG.
+- **`./init.sh` PASS**: typecheck OK, lint OK, **261/261 tests verdes**, build exit 0.
+- **Lighthouse local (de #13, sigue válido)**: home `98/96/96/100/0`, projectDetail `98/96/96/100/0`. 8/8 thresholds PASS.
+- **Output `next build`**: `/` `○`, `/work` `ƒ`, `/work/[slug]` `●` SSG (4 slugs), `/about` `○`, `/contact` `○`, `/sitemap.xml` `○`, `/robots.txt` `○`, `/icon.svg` `○`.
+- **Sin dependencias innecesarias**. Todo el trío de rebrand mantuvo la disciplina del proyecto: cero deps nuevas. SVGs construidos a mano. Disciplina de IP estricta documentada y verificada por test automatizado.
+
+**Deudas registradas (no urgentes)**:
+- `i18n_layout`: `lang="en"` y skip link `"Skip to content"` en `layout.tsx`.
+- `SITE_URL` vive en `seo.ts` (deuda heredada de #11 — consolidar en `site-config.ts` opcional).
+- `SITE_CONFIG.email` sigue del dominio viejo (cambio coordinado con setup real del mailbox).
+- Contenido real del usuario: foto en `public/about/`, summaries reales en los 4 fixtures de `content/projects/`, body de about, tools/clients finales, OG image con branding.
+
+El proyecto está listo para deploy a Vercel y para cargar contenido real. La identidad de marca "Oliver Visuals" está consolidada en código + tests + specs.
+
 
 
 

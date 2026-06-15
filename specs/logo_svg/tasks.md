@@ -7,13 +7,13 @@
 
 ## Preflight
 
-- [ ] T0 — Confirmar baseline: `./init.sh` PASS en `main`, 214 tests
+- [x] T0 — Confirmar baseline: `./init.sh` PASS en `main`, 214 tests
   verdes. Si el baseline no está limpio, **parar** y reportar antes de
   tocar nada de esta feature.
 
 ## Bloque A — Favicon servido (`src/app/icon.svg`)
 
-- [ ] T1 — Reemplazar el contenido completo de `src/app/icon.svg` por
+- [x] T1 — Reemplazar el contenido completo de `src/app/icon.svg` por
   el nuevo monograma `"OV"`:
   - `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">`
   - Primer hijo: `<title>Oliver Visuals</title>`.
@@ -30,7 +30,7 @@
 
 ## Bloque B — Componente JSX inline
 
-- [ ] T2 — Crear `src/components/site-header/OliverVisualsLogo.tsx`
+- [x] T2 — Crear `src/components/site-header/OliverVisualsLogo.tsx`
   como Server Component con la firma documentada en `design.md`:
   ```tsx
   type OliverVisualsLogoProps = {
@@ -74,7 +74,7 @@
 
 ## Bloque C — Integración en `<SiteHeader>`
 
-- [ ] T3 — Modificar `src/components/site-header/SiteHeader.tsx`:
+- [x] T3 — Modificar `src/components/site-header/SiteHeader.tsx`:
   - Importar `OliverVisualsLogo` desde
     `./OliverVisualsLogo` (path relativo dentro del módulo
     `site-header`).
@@ -95,7 +95,7 @@
 
 ## Bloque D — Tests del favicon
 
-- [ ] T4 — Modificar `tests/favicon.test.ts` para añadir, dentro del
+- [x] T4 — Modificar `tests/favicon.test.ts` para añadir, dentro del
   `describe` existente, cuatro `it()` nuevos:
   1. `it("uses viewBox 0 0 64 64 (square)")` — el contenido del archivo
      incluye `viewBox="0 0 64 64"`.
@@ -111,7 +111,7 @@
 
 ## Bloque E — Tests del header
 
-- [ ] T5 — Modificar `tests/site-header.test.tsx` para añadir, dentro
+- [x] T5 — Modificar `tests/site-header.test.tsx` para añadir, dentro
   del `describe("<SiteHeader>")`, dos `it()` nuevos:
   1. `it("renders an aria-hidden svg logo inside the brand link to /")`
      — `screen.getByRole("banner").querySelector('a[href="/"] svg')`
@@ -125,7 +125,7 @@
 
 ## Bloque F — Tests del componente aislado
 
-- [ ] T6 — Crear `tests/oliver-visuals-logo.test.tsx` con cinco `it()`:
+- [x] T6 — Crear `tests/oliver-visuals-logo.test.tsx` con cinco `it()`:
   1. `it("renders an svg with viewBox 0 0 64 64")` — render aislado;
      `container.querySelector("svg")?.getAttribute("viewBox") === "0 0 64 64"`.
   2. `it("contains a <title> child reading 'Oliver Visuals'")` —
@@ -142,7 +142,7 @@
 
 ## Bloque G — Verificación final
 
-- [ ] T7 — Ejecutar `./init.sh` y verificar:
+- [x] T7 — Ejecutar `./init.sh` y verificar:
   - `npm run typecheck` exit 0.
   - `npm run lint` exit 0, sin warnings nuevos.
   - `npm run build` exit 0 (Next 15 emite `/icon.svg` como ruta estática
@@ -153,7 +153,7 @@
     cobertura — revisar.
   Cubre: R37.
 
-- [ ] T8 — Verificar manualmente (smoke):
+- [x] T8 — Verificar manualmente (smoke):
   - Abrir `http://localhost:3000/icon.svg` (en `npm run dev`) — el
     navegador muestra el cuadrado redondeado oscuro con `"OV"` blanco.
   - Abrir `http://localhost:3000/` — el header muestra el monograma a
@@ -168,7 +168,7 @@
   Cubre: R26, R27 (validación cruzada manual; no añade tests
   automáticos).
 
-- [ ] T9 — Documentar la trazabilidad `R<n>` ↔ test en
+- [x] T9 — Documentar la trazabilidad `R<n>` ↔ test en
   `progress/impl_logo_svg.md` siguiendo el patrón documentado en
   `docs/specs.md` §"Trazabilidad". Cubre: convención del repo.
 
